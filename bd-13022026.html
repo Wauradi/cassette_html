@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cassette : BD-13022026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oleo+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgb(66, 180, 180);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cassette {
+            width: 500px;
+            height: 300px;
+            
+            background-color: #161513;
+            border-radius: 16px;
+            box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
+
+            position: relative;
+            
+            .nut {
+                position: absolute;
+
+                width: 20px;
+                aspect-ratio: 1 / 1;
+                background-color: #e1caba;
+                border-radius: 50%;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+
+                svg {
+                    width: 16px;
+                    height: 16px;
+
+                    path {
+                        box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+                    }
+                }
+            }
+
+            .cover {
+                position: absolute;
+                left: 50%;
+                top: 32px;
+                transform: translateX(-50%);
+
+                width: 432px;
+                height: 200px;
+                background-color: white;
+                border-radius: 12px;
+
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                z-index: 2;
+
+                hr {
+                    width: 90%;
+                    background-color: rgb(97, 97, 97);
+                    margin: 0;
+                    margin-bottom: 24px;
+                }
+
+                .rainbow {
+                    margin-bottom: 8px;
+                    width: 100%;
+                    height: 80px;
+
+                    display: flex;
+                    justify-content: center;
+
+                    background: linear-gradient(to bottom,
+                    #ea5471 0%,#ea5471 20%,
+                    #ef7c4f 20%,#ef7c4f 40%,
+                    #f0ea6e 40%,#f0ea6e 60%,
+                    #258045 60%,#258045 80%,
+                    #228cca 80%,#228cca 100%);
+
+                    .wheels {
+                        border-radius: 12px;
+                        width: 60%;
+                        height: 100%;
+                        background-color: #161513;
+
+                        display: flex;
+                        padding: 0 12px;
+                        justify-content: space-between;
+                        align-items: center;
+
+                        .wheel {
+                            height: 68%;
+                            aspect-ratio: 1 / 1;
+                            border-radius: 50%;
+                            background-color: #e0e0e0;
+                            border: 5px solid #bebebc;
+
+                            position: relative;
+
+                            div {
+                                position: absolute;
+                                width: 8px;
+                                height: 8px;
+                                background-color: #bebebc;
+                            }
+
+                            &.rotating {
+                                animation: spin 2s linear infinite;
+                            }
+                        }
+
+                        .glass {
+                            width: 100px;
+                            height: 64%;
+
+                            background-color: #e4e2e361;
+                            border-radius: 8px;
+
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+
+                            .scale {
+                                width: 100%;
+
+                                line {
+                                    stroke: gray;
+                                    stroke-width: 2px;
+                                }
+                            }
+
+                            .tape-front {
+                                position: absolute;
+                                background-color: #2e2020;
+                                width: 200px;
+                                aspect-ratio: 1 / 1;
+                                border-radius: 50%;
+                                z-index: -1;
+                            }
+                        }
+                    }
+                }
+
+                .text {
+                    width: 95%;
+                    margin: 0;
+                    padding-left: 12px;
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: center;
+
+                    .type {
+                        margin: 0;
+                        font-size:x-large;
+                        font-weight: 800;
+                        margin-right: auto;
+                        font-family: "Oleo Script", system-ui;
+                    }
+
+                    .desc {
+                        margin: 0;
+                        font-family: "Montserrat", sans-serif;
+
+                        p {
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+
+            .bottom {
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: grey;
+
+                width: 60%;
+                height: 50px;
+
+                clip-path: polygon(
+                    10% 0%,   /* top-left */
+                    90% 0%,   /* top-right */
+                    100% 100%,/* bottom-right */
+                    0% 100%   /* bottom-left */
+                );
+                
+                .inside {
+                    position: absolute;
+                    top: 1px;
+                    left: 1px;
+                    right: 1px;
+                    bottom: 0px;
+                    background: #161513;
+                    clip-path: polygon(
+                        10% 0%,
+                        90% 0%,
+                        100% 100%,
+                        0% 100%
+                    );
+                    z-index: -1;
+
+                    .nut {
+                        width: 16px;
+                        height: 16px;
+                        position: absolute;
+                        top: 4px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                    }
+
+                    .circle {
+                        position: absolute;
+
+                        width: 16px;
+                        aspect-ratio: 1 / 1;
+                        border-radius: 50%;
+                        border: 3px solid grey;
+                        background-color: #161513;
+                    }
+                }
+            }
+
+            button {
+                all: unset;
+                width: 90px;
+                height: 4px;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+                background-color: #161513;
+                cursor: pointer;
+
+                position: absolute;
+                top: 0;
+                transform: translateY(-100%);
+
+                transition: transform 0.3s ease-in-out;
+
+                &.pressed {
+                    transform: translateY(-50%);
+                }
+
+                p {
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    transform: translate(-50%, -20px);
+
+                    font-family: "Montserrat", sans-serif;
+                    font-optical-sizing: auto;
+                    color: white;
+                    font-weight: bold;
+                    white-space: nowrap;
+
+                    opacity: 0;
+                    transition: all 0.3s ease-in-out;
+                }
+
+                &:hover {
+                    p {
+                        opacity: 1;
+                        transform: translate(-50%, -40px);
+                    }
+                }
+            }
+        }
+
+        #subtitle {
+            position: fixed;
+            bottom: 32px;
+            color: white;
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-size:x-large;
+            font-weight: bold;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="cassette">
+        <div class="nut" style="inset: 8px auto auto 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z"/></svg>
+        </div>
+
+        <div class="nut" style="inset: 8px 8px auto auto;">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z"/></svg>
+        </div>
+
+        <div class="nut" style="inset: auto 8px 8px auto;">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z"/></svg>
+        </div>
+
+        <div class="nut" style="inset: auto auto 8px 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z"/></svg>
+        </div>
+
+        <div class="cover">
+            <hr style="margin-top: auto;">
+            <hr>
+
+            <div class="rainbow">
+                <div class="wheels">
+                    <div class="wheel">
+                        <div style="inset: 50% auto auto auto; transform: translateY(-50%);"></div>
+                        <div style="inset: 6.7% auto auto 25%; transform: translate(-2px, -2px) rotate(60deg);"></div>
+                        <div style="inset: 6.7% 25% auto auto; transform: translate(2px, -2px) rotate(-60deg);"></div>
+                        <div style="inset: 50% 0 auto auto; transform: translateY(-50%);"></div>
+                        <div style="inset: auto 25% 6.7% auto; transform: translate(2px, 2px) rotate(60deg);"></div>
+                        <div style="inset: auto auto 6.7% 25%; transform: translate(-2px, 2px) rotate(-60deg);"></div>
+                    </div>
+
+                    <div class="glass">
+                        <svg class="scale" viewBox="0 0 200 80">
+                            <line x1="25" y1="40" x2="175" y2="40" stroke="black" />
+                            <line x1="25" y1="28" x2="25" y2="52" stroke="black" />
+                            <line x1="50" y1="30" x2="50" y2="50" stroke="black" />
+                            <line x1="75" y1="32" x2="75" y2="48" stroke="black" />
+                            <line x1="100" y1="24" x2="100" y2="56" stroke="black" />
+                            <line x1="125" y1="32" x2="125" y2="48" stroke="black" />
+                            <line x1="150" y1="30" x2="150" y2="50" stroke="black" />
+                            <line x1="175" y1="28" x2="175" y2="52" stroke="black" />
+                        </svg>
+                        <!--
+                        <div class="tape-front"></div>-->
+                        <div class="tape-end"></div>
+                    </div>
+
+                    <div class="wheel">
+                        <div style="inset: 50% auto auto auto; transform: translateY(-50%);"></div>
+                        <div style="inset: 6.7% auto auto 25%; transform: translate(-2px, -2px) rotate(60deg);"></div>
+                        <div style="inset: 6.7% 25% auto auto; transform: translate(2px, -2px) rotate(-60deg);"></div>
+                        <div style="inset: 50% 0 auto auto; transform: translateY(-50%);"></div>
+                        <div style="inset: auto 25% 6.7% auto; transform: translate(2px, 2px) rotate(60deg);"></div>
+                        <div style="inset: auto auto 6.7% 25%; transform: translate(-2px, 2px) rotate(-60deg);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text">
+                <p class="type">BD-13022026</p>
+                <div class="desc">
+                    <p>NORMAL</p>
+                    <p>POSITION (TYPE I)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="inside">
+                <div class="nut">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m336-280-56-56 144-144-144-143 56-56 144 144 143-144 56 56-144 143 144 144-56 56-143-144-144 144Z"/></svg>
+                </div>
+
+                <div class="circle" style="inset: auto auto 16px 72px; width: 12px"></div>
+                <div class="circle" style="inset: auto 72px 16px auto; width: 12px"></div>
+
+                <div class="circle" style="inset: auto auto 4px 20px;"></div>
+                <div class="circle" style="inset: auto 20px 4px auto;"></div>
+            </div>
+        </div>
+
+        <button type="button" style="left: 5%;" onclick="clickPlay(this)">
+            <p>PLAY</p>
+        </button>
+
+        <button type="button" style="left: calc(50% - 45px);" onclick="clickStop(this)">
+            <p>STOP</p>
+        </button>
+
+        <button type="button" style="left: calc(95% - 90px);" onclick="clickFastForward(this)">
+            <p>FAST FORWARD</p>
+        </button>
+    </div>
+
+    <p id="subtitle"></p>
+
+    <!--
+    <div class="test-time">
+        <p id="soundTime">00:00</p>
+    </div>-->
+    
+    <script>
+        const allButtons = document.querySelectorAll('button');
+
+        const allWheels = document.querySelectorAll('.wheel');
+        const wheelRotators = Array.from(allWheels, wheel =>
+            createRotator(wheel, 2) // speed = 2deg per frame
+        );
+
+        const subtitle = document.getElementById('subtitle');
+
+        const subtitles = [
+            { start: 1.2,   end: 4.3,   text: "วันนี้ วันที่ 13 กุมภาพันธ์ คือวันพิเศษของผม" },
+            { start: 5.2,     end: 8.6,   text: "เพราะโลกได้ต้อนรับผมเข้ามาอยู่อีกหนึ่งปี" },
+            { start: 8.6,     end: 11.0,  text: "และได้หยุดมองย้อนกลับไปอย่างอ่อนโยน" },
+            { start: 11.9,    end: 13.8, text: "ขอบคุณตัวเองที่ยังยืนอยู่ตรงนี้" },
+            { start: 14.3,    end: 16.9, text: "แม้ในวันที่เหนื่อย สับสน" },
+            { start: 16.9,    end: 19, text: "หรือไม่แน่ใจในเส้นทางของชีวิต" },
+            { start: 19.5,    end: 22.1, text: "ขอบคุณหัวใจที่ยังเลือกจะพยายาม" },
+            { start: 22.1,    end: 26.5, text: "แม้บางครั้งจะไม่รู้สึกว่าความพยายามนั้นจะพาไปถึงไหน" },
+            { start: 26.5,    end: 28.2, text: "ขอบคุณความกล้าบ้าบิ่น"  },
+            { start: 28.2,    end: 29.9, text: "ความอดทนอดกลั้น"  },
+            { start: 29.9,  end: 31.6, text: "และการลุกขึ้นใหม่"},
+            { start: 31.6, end: 33.0, text: "ครั้งแล้วครั้งเล่า"},
+            { start: 33.9, end: 36.8, text: "ปีที่ผ่านมาอาจจะไม่ได้สมบูรณ์แบบ"},
+            { start: 36.8, end: 39.2, text: "มีทั้งวันที่ภูมิอกภูมิใจ"},
+            { start: 39.2, end: 40.0, text: "และวันที่..."},
+            { start: 40.0, end: 41.6, text: "อยากหลบหายไปจากโลกนี้เหลือเกิน"},
+            { start: 41.6, end: 41.8, text: "อยากหลบหายไปจากโลกนี้เหลือเกินน"},
+            { start: 41.8, end: 42.0, text: "อยากหลบหายไปจากโลกนี้เหลือเกินนน"},
+            { start: 42.0, end: 42.2, text: "อยากหลบหายไปจากโลกนี้เหลือเกินนนน"},
+            { start: 41.2, end: 42.4, text: "อยากหลบหายไปจากโลกนี้เหลือเกินนนนน"},
+            { start: 41.4, end: 42.6, text: "อยากหลบหายไปจากโลกนี้เหลือเกินนนนนน"},
+            { start: 41.6, end: 42.8, text: "อยากหลบหายไปจากโลกนี้เหลือเกินนนนนนน"},
+            { start: 42.8, end: 43.8, text: "อยากหลบหายไปจากโลกนี้เหลือเกินนนนนนนอา~"},
+            { start: 43.8, end: 45.8, text: "(เป็นแค่พรรณาโวหารเฉยๆนะ)"},
+            { start: 45.8, end: 49.3, text: "แต่ทุกๆวันล้วนมีบทเรียนเฉพาะ"},
+            { start: 49.3, end: 52.5, text: "ผมผ่านมันมาได้ และได้เรียนรู้ทุกๆอย่าง"},
+            { start: 53.5, end: 56.3, text: "นั่นแหละ คือความสำเร็จที่ได้เกิดขึ้นแล้ว"},
+            { start: 56.8, end: 59.2, text: "ขอให้ผมใจดีกับตัวเองมากขึ้น"},
+            { start: 59.2, end: 63.6, text: "ไม่เร่งร้อน ไม่กดดัน และไม่เปรียบเทียบกับใคร"},
+            { start: 62.8, end: 65.5, text: "ขอให้กล้าฝันในแบบของตัวเอง" },
+            { start: 65.5, end: 68.9, text: "และกล้าที่จะเดินช้า ๆ โดยไม่รู้สึกผิด"},
+            { start: 68.9, end: 71.3, text: "ขอให้ผมมีสุขภาพกายที่แข็งแรง" },
+            { start: 71.3, end: 72.9, text: "และสุขภาพจิตที่เบิกบาน"},
+            { start: 72.9, end: 76.4, text: "พอจะรับมือกับความไม่แน่นอนของโลกใบนี้"},
+            { start: 76.4, end: 79.7, text: "มีความสุขจากเรื่องเล็ก ๆ ในทุก ๆ วัน"},
+            { start: 79.7, end: 85.5, text: "ในขณะที่นั่งครุ่นคิดถึงเรื่องที่ใหญ่ขึ้น อย่างตั้งอกตั้งใจ"},
+            { start: 85.5, end: 87.9, text: "สุขสันต์วันเกิดนะ ตัวผม"},
+            { start: 87.9, end: 92.1, text: "ขอให้ปีนี้เป็นปีที่ผมได้เป็นตัวของตัวเอง อย่างเต็มที่" },
+            { start: 92.1, end: 95.2, text: "และรักตัวเองได้มากขึ้นกว่าปีที่แล้ว"},
+            { start: 95.2, end: 999, text: "และรักตัวเองได้มากขึ้นกว่าปีที่แล้วนะ~~"}
+        ];
+
+        //const soundTime = document.getElementById('soundTime');
+
+        let sound = new Audio('birthday.m4a');
+        sound.addEventListener('ended', () => {
+            console.log('Music ended');
+
+            stopAllWheels();
+            sound.currentTime = 0;
+            allButtons.forEach(button => {
+                button.classList.remove('pressed');
+            })
+
+            subtitle.textContent = '';
+        });
+
+        sound.addEventListener('timeupdate', () => {
+            const time = sound.currentTime;
+
+            const current = subtitles.find(
+                line => time >= line.start && time < line.end
+            );
+
+            subtitle.textContent = current ? current.text : '';
+        });
+
+        function clickPlay(el) {
+            allButtons.forEach(button => {
+                button.classList.remove('pressed');
+            })
+
+            el.classList.add('pressed');
+
+            startAllWheels();
+            sound.playbackRate = 1;
+            sound.play();
+        }
+
+        function clickStop(el) {
+            allButtons.forEach(button => {
+                button.classList.remove('pressed');
+            })
+
+            el.classList.add('pressed');
+
+            stopAllWheels();
+            sound.pause();
+        }
+
+        function clickFastForward(el) {
+            allButtons.forEach(button => {
+                button.classList.remove('pressed');
+            })
+
+            el.classList.add('pressed');
+
+            //sound.pause();
+            sound.playbackRate = 2;
+            fastForwardAllWheels();
+            sound.play();
+        }
+
+        function createRotator(element, initialSpeed = 1) {
+            let angle = 0;
+            let running = false;
+            let frameId = null;
+            let speed = initialSpeed;
+
+            function rotate() {
+                if (!running) return;
+
+                angle = (angle + speed) % 360;
+                element.style.transform = `rotate(${angle}deg)`;
+
+                frameId = requestAnimationFrame(rotate);
+                //soundTime.textContent = `${sound.currentTime}`
+            }
+
+            return {
+                start() {
+                    speed = initialSpeed;
+                    if (running) return;
+                    running = true;
+                    rotate();
+                },
+
+                stop() {
+                    running = false;
+                    cancelAnimationFrame(frameId);
+                    frameId = null;
+                },
+
+                fastForward(multiplier = 5) {
+                    speed = initialSpeed * multiplier;
+                    if (!running) {
+                        running = true;
+                        rotate();
+                    }
+                }
+            };
+        }
+
+        function startAllWheels() {
+            wheelRotators.forEach(rotator => rotator.start());
+        }
+
+        function stopAllWheels() {
+            wheelRotators.forEach(rotator => rotator.stop());
+        }
+
+        function fastForwardAllWheels() {
+            wheelRotators.forEach(rotator => rotator.fastForward());
+        }
+
+        function fadeOut(audio, duration = 500) {
+            const step = audio.volume / (duration / 50);
+
+            const fade = setInterval(() => {
+                if (audio.volume > step) {
+                    audio.volume -= step;
+                } else {
+                    audio.volume = 0;
+                    audio.pause();
+                    audio.currentTime = 0;
+                    clearInterval(fade);
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
